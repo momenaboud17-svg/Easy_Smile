@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Smile | دكتور محمد عطية - عيادة طب وتجميل الأسنان</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        
+        /* تأثيرات حركية مخصصة */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.6); }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* كلاسات مخصصة */
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #06b6d4, #0891b2, #06b6d4);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 40px -20px rgba(6, 182, 212, 0.4);
+            border-color: #06b6d4;
+        }
+        
+        .branch-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .branch-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #06b6d4, transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+        
+        .branch-card:hover::after {
+            opacity: 0.1;
+        }
+        
+        .branch-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 40px -20px rgba(6, 182, 212, 0.5);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: pulse-glow 2s ease-in-out infinite;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, #0891b2, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 30px 50px -20px rgba(6, 182, 212, 0.3);
+            border-color: #06b6d4;
+        }
+        
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4, #0891b2);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+            right: auto;
+        }
+        
+        .nav-link:hover {
+            color: #0891b2;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .form-input:focus {
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
+            outline: none;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease forwards;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease forwards;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 1s ease forwards;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- شريط العلوي -->
+    <div class="bg-gradient-to-r from-cyan-600 to-cyan-500 text-white py-2 text-sm sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-between items-center">
+                <div class="flex items-center gap-4 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-xs"></i>
+                        <a href="tel:+201220207720" class="hover:text-cyan-100 transition font-bold tracking-wider" dir="ltr">012 20207720</a>
+                    </div>
+                    <div class="flex items-center gap-2 border-r border-cyan-400 pr-4">
+                        <i class="fas fa-map-marker-alt text-xs"></i>
+                        <span>مدينة نصر | المرج</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="far fa-clock text-xs"></i>
+                        <span>السبت - الخميس: 10ص - 9م</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="https://www.facebook.com/SmileZoneDentalClinics" target="_blank" class="hover:text-cyan-200 transition text-lg"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/201220207720" target="_blank" class="hover:text-cyan-200 transition text-lg"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-cyan-200 transition text-lg"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="bg-white shadow-md sticky top-8 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- الشعار -->
+                <div class="flex items-center gap-3 group">
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-2xl flex items-center justify-center transform group-hover:rotate-6 transition-all duration-500 shadow-lg">
+                            <i class="fas fa-tooth text-3xl text-white"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1">
+                            <span class="text-3xl font-black bg-gradient-to-r from-cyan-600 to-cyan-500 bg-clip-text text-transparent">Easy</span>
+                            <span class="text-3xl font-black text-gray-800">Smile</span>
+                        </div>
+                        <p class="text-sm text-gray-500 -mt-1">د. محمد عطية - طب وتجميل الأسنان</p>
+                    </div>
+                </div>
+
+                <!-- القائمة -->
+                <nav class="hidden lg:block">
+                    <ul class="flex items-center gap-8">
+                        <li><a href="#home" class="nav-link active text-cyan-600">الرئيسية</a></li>
+                        <li><a href="#about" class="nav-link text-gray-700">الدكتور</a></li>
+                        <li><a href="#services" class="nav-link text-gray-700">الخدمات</a></li>
+                        <li><a href="#branches" class="nav-link text-gray-700">الفروع</a></li>
+                        <li><a href="#testimonials" class="nav-link text-gray-700">المرضى</a></li>
+                        <li><a href="#contact" class="nav-link text-gray-700">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+
+                <!-- زر الحجز -->
+                <a href="https://wa.me/201220207720?text=حجز%20موعد%20في%20Easy%20Smile" 
+                   class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>احجز موعدك الآن</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="overflow-hidden">
+        <!-- ===== 1. HERO SECTION ===== -->
+        <section id="home" class="relative min-h-screen flex items-center bg-gradient-to-br from-cyan-50 via-white to-blue-50">
+            <!-- خلفية متحركة -->
+            <div class="hero-blob" style="top: 10%; left: 5%;"></div>
+            <div class="hero-blob" style="bottom: 10%; right: 5%; background: linear-gradient(135deg, #0891b2, #06b6d4);"></div>
+            <div class="hero-blob" style="top: 50%; left: 50%; transform: translate(-50%, -50%); width: 500px; height: 500px;"></div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <!-- النص -->
+                    <div data-aos="fade-left" data-aos-duration="1000">
+                        <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg mb-8 border border-cyan-100">
+                            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                            <span class="text-sm font-bold text-cyan-600">Easy Smile</span>
+                            <span class="text-gray-600">ابتسامة بلا حدود</span>
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-6">
+                            <span class="block text-gray-900">دكتور</span>
+                            <span class="block gradient-text text-7xl md:text-8xl">محمد عطية</span>
+                            <span class="block text-gray-800 text-4xl md:text-5xl mt-2">لطب وتجميل الأسنان</span>
+                        </h1>
+                        
+                        <p class="text-xl text-gray-600 leading-relaxed mb-8 max-w-xl">
+                            أكثر من 15 عاماً من الخبرة في زراعة وتجميل الأسنان. نقدم أحدث التقنيات العالمية في فروعنا بمدينة نصر والمرج. أكثر من 10,000 حالة ناجحة.
+                        </p>
+                        
+                        <!-- الإحصائيات -->
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="bg-white/80 backdrop-blur p-4 rounded-2xl shadow-lg text-center border border-cyan-100">
+                                <div class="stat-number">15+</div>
+                                <div class="text-sm text-gray-600 font-semibold">عام خبرة</div>
+                            </div>
+                            <div class="bg-white/80 backdrop-blur p-4 rounded-2xl shadow-lg text-center border border-cyan-100">
+                                <div class="stat-number">10k+</div>
+                                <div class="text-sm text-gray-600 font-semibold">حالة ناجحة</div>
+                            </div>
+                            <div class="bg-white/80 backdrop-blur p-4 rounded-2xl shadow-lg text-center border border-cyan-100">
+                                <div class="stat-number">98%</div>
+                                <div class="text-sm text-gray-600 font-semibold">رضا المرضى</div>
+                            </div>
+                        </div>
+                        
+                        <!-- الأزرار -->
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://wa.me/201220207720?text=حجز%20موعد%20في%20Easy%20Smile" 
+                               class="group bg-gradient-to-r from-cyan-600 to-cyan-700 text-white px-8 py-4 rounded-2xl text-lg font-bold shadow-xl hover:shadow-2xl transition-all hover:scale-105 flex items-center gap-3">
+                                <i class="fab fa-whatsapp text-2xl group-hover:rotate-12 transition"></i>
+                                <span>احجز استشارتك المجانية</span>
+                            </a>
+                            <a href="#services" class="border-2 border-cyan-600 text-cyan-600 hover:bg-cyan-50 px-8 py-4 rounded-2xl text-lg font-bold transition-all hover:scale-105">
+                                خدماتنا
+                            </a>
+                        </div>
+                        
+                        <!-- الفروع السريعة -->
+                        <div class="flex items-center gap-4 mt-8">
+                            <span class="text-sm text-gray-500">فروعنا:</span>
+                            <div class="flex gap-2">
+                                <span class="bg-cyan-50 text-cyan-600 px-3 py-1 rounded-full text-sm font-semibold border border-cyan-200">
+                                    <i class="fas fa-map-marker-alt ml-1 text-xs"></i>
+                                    مدينة نصر
+                                </span>
+                                <span class="bg-cyan-50 text-cyan-600 px-3 py-1 rounded-full text-sm font-semibold border border-cyan-200">
+                                    <i class="fas fa-map-marker-alt ml-1 text-xs"></i>
+                                    المرج
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- صورة احترافية لعيادة أسنان -->
+                    <div class="relative" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-400 to-blue-400 rounded-3xl blur-3xl opacity-30 animate-pulse"></div>
+                        
+                        <div class="relative z-10 float-animation">
+                            <img src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                                 alt="عيادة أسنان حديثة" 
+                                 class="rounded-3xl shadow-2xl w-full h-auto object-cover border-8 border-white">
+                            
+                            <!-- شارة الخبرة -->
+                            <div class="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3 pulse-glow">
+                                <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-certificate text-2xl text-cyan-600"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm">عضو الجمعية</div>
+                                    <div class="text-xs text-gray-500">الأوروبية لزراعة الأسنان</div>
+                                </div>
+                            </div>
+                            
+                            <!-- شارة التقييم -->
+                            <div class="absolute -top-5 -left-5 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3">
+                                <div class="flex text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="font-bold text-sm">4.9</span>
+                            </div>
+                        </div>
+                        
+                        <!-- شعار العيادة -->
+                        <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-gradient-to-r from-cyan-600 to-cyan-500 text-white rounded-full py-3 px-8 shadow-xl whitespace-nowrap">
+                            <span class="font-bold text-lg">Easy Smile</span>
+                            <span class="mx-2">|</span>
+                            <span class="text-sm">د. محمد عطية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 2. ABOUT SECTION - عن الدكتور ===== -->
+        <section id="about" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-cyan-600 font-bold text-sm tracking-wider uppercase">من هو</span>
+                    <h2 class="text-4xl lg:text-5xl font-black mt-4 mb-6">
+                        الدكتور <span class="gradient-text">محمد عطية</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg">
+                        استشاري طب وتجميل الأسنان - مؤسس عيادات Easy Smile
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <!-- صور العيادة -->
+                    <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                        <div class="space-y-4">
+                            <img src="https://images.pexels.com/photos/3845613/pexels-photo-3845613.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                                 class="rounded-2xl shadow-lg h-48 w-full object-cover hover:scale-105 transition duration-500">
+                            <img src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                                 class="rounded-2xl shadow-lg h-64 w-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <img src="https://images.pexels.com/photos/4586695/pexels-photo-4586695.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                                 class="rounded-2xl shadow-lg h-64 w-full object-cover hover:scale-105 transition duration-500">
+                            <img src="https://images.pexels.com/photos/3845740/pexels-photo-3845740.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                                 class="rounded-2xl shadow-lg h-48 w-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                    </div>
+
+                    <!-- المؤهلات -->
+                    <div class="space-y-6" data-aos="fade-right">
+                        <div class="bg-gradient-to-r from-gray-50 to-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                                <i class="fas fa-graduation-cap text-cyan-600"></i>
+                                المؤهلات العلمية
+                            </h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cyan-500 text-xl mt-1"></i>
+                                    <span class="text-gray-700">دكتوراه جراحة الفم والأسنان - جامعة القاهرة 2015</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cyan-500 text-xl mt-1"></i>
+                                    <span class="text-gray-700">الزمالة الأوروبية لزراعة الأسنان - ألمانيا 2018</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cyan-500 text-xl mt-1"></i>
+                                    <span class="text-gray-700">عضوية الجمعية الأمريكية لطب الأسنان التجميلي 2020</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cyan-500 text-xl mt-1"></i>
+                                    <span class="text-gray-700">دبلومة زراعة الأسنان المتقدمة - سويسرا 2022</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-cyan-600 to-cyan-500 text-white p-8 rounded-3xl shadow-xl">
+                            <i class="fas fa-quote-right text-5xl opacity-50 mb-4"></i>
+                            <p class="text-xl mb-6 leading-relaxed">
+                                "في Easy Smile، نؤمن أن كل مريض يستحق ابتسامة مثالية. نقدم أحدث التقنيات العالمية في بيئة مريحة وآمنة مع فريق طبي متخصص."
+                            </p>
+                            <p class="font-bold text-lg">د. محمد عطية</p>
+                            <p class="text-sm opacity-80">مؤسس عيادات Easy Smile</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 3. SERVICES SECTION - الخدمات ===== -->
+        <section id="services" class="py-24 bg-gradient-to-b from-gray-50 to-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-cyan-600 font-bold text-sm tracking-wider uppercase">خدماتنا</span>
+                    <h2 class="text-4xl lg:text-5xl font-black mt-4 mb-6">
+                        أحدث تقنيات <span class="gradient-text">طب الأسنان</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg">
+                        نقدم مجموعة متكاملة من الخدمات بأحدث الأجهزة والتقنيات العالمية
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- خدمة 1 - زراعة الأسنان -->
+                    <div class="service-card p-8 rounded-3xl shadow-lg" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="w-20 h-20 bg-cyan-100 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-tooth text-4xl text-cyan-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">زراعة الأسنان</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            أحدث تقنيات الزراعة الفورية باستخدام أنظمة ألمانية وسويسرية مع ضمان مدى الحياة.
+                        </p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                زراعة فورية بدون انتظار
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                تقنية الليزر لتسريع الشفاء
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                ضمان مدى الحياة على الزرعات
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/201220207720?text=استفسار%20عن%20زراعة%20الأسنان" 
+                           class="text-cyan-600 font-bold flex items-center gap-2 hover:gap-3 transition">
+                            <span>احجز استشارة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+
+                    <!-- خدمة 2 - ابتسامة هوليود -->
+                    <div class="service-card p-8 rounded-3xl shadow-lg" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="w-20 h-20 bg-cyan-100 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-star text-4xl text-cyan-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">ابتسامة هوليود</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            تصميم ابتسامة متكاملة باستخدام أحدث تقنيات الفينير واللومينير.
+                        </p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                تصميم رقمي ثلاثي الأبعاد
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                فينير عدسات سيراميك
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                نتيجة فورية في أسبوع
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/201220207720?text=استفسار%20عن%20ابتسامة%20هوليود" 
+                           class="text-cyan-600 font-bold flex items-center gap-2 hover:gap-3 transition">
+                            <span>احجز استشارة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+
+                    <!-- خدمة 3 - تقويم الأسنان -->
+                    <div class="service-card p-8 rounded-3xl shadow-lg" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="w-20 h-20 bg-cyan-100 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-braces text-4xl text-cyan-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">تقويم الأسنان</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            أحدث أنظمة التقويم الشفاف (إنفيزالاين) وتقويم الدعامات التقليدي.
+                        </p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                تقويم شفاف غير مرئي
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                نتائج سريعة في 6 أشهر
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                تقنيات رقمية دقيقة
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/201220207720?text=استفسار%20عن%20تقويم%20الأسنان" 
+                           class="text-cyan-600 font-bold flex items-center gap-2 hover:gap-3 transition">
+                            <span>احجز استشارة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 4. BRANCHES SECTION - الفروع ===== -->
+        <section id="branches" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-cyan-600 font-bold text-sm tracking-wider uppercase">فروعنا</span>
+                    <h2 class="text-4xl lg:text-5xl font-black mt-4 mb-6">
+                        Easy Smile في <span class="gradient-text">مكانين</span> لراحتك
+                    </h2>
+                    <p class="text-gray-600 text-lg">
+                        نقدم خدماتنا في فرعين رئيسيين بمدينة نصر والمرج لتكون أقرب إليك
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- فرع مدينة نصر -->
+                    <div class="branch-card bg-white border-2 border-gray-100 rounded-3xl p-8 shadow-xl" data-aos="fade-left" data-aos-delay="100">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-cyan-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-map-pin text-3xl text-cyan-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">مدينة نصر</h3>
+                                <span class="text-sm text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full">الفرع الرئيسي</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-location-dot text-cyan-500 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">العنوان:</p>
+                                    <p class="text-gray-600">مول مدينة نصر - آخر مكرم عبيد</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-phone-alt text-cyan-500"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">الهاتف:</p>
+                                    <a href="tel:+201220207720" class="text-gray-600 hover:text-cyan-600 transition font-bold" dir="ltr">012 20207720</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="far fa-clock text-cyan-500"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">مواعيد العمل:</p>
+                                    <p class="text-gray-600">السبت - الخميس: 10ص - 9م</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="https://wa.me/201220207720?text=حجز%20موعد%20في%20فرع%20مدينة%20نصر" 
+                           class="block text-center bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-4 rounded-2xl font-bold text-lg transition-all hover:scale-105 shadow-lg">
+                            <i class="fab fa-whatsapp ml-2"></i>
+                            احجز موعد في مدينة نصر
+                        </a>
+                    </div>
+
+                    <!-- فرع المرج -->
+                    <div class="branch-card bg-white border-2 border-gray-100 rounded-3xl p-8 shadow-xl" data-aos="fade-right" data-aos-delay="200">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-cyan-100 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-map-pin text-3xl text-cyan-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">المرج</h3>
+                                <span class="text-sm text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full">فرع المرج</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-location-dot text-cyan-500 mt-1"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">العنوان:</p>
+                                    <p class="text-gray-600">فوق بيم - جنب تبارك للأطفال</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-phone-alt text-cyan-500"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">الهاتف:</p>
+                                    <a href="tel:+201220207720" class="text-gray-600 hover:text-cyan-600 transition font-bold" dir="ltr">012 20207720</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="far fa-clock text-cyan-500"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-700">مواعيد العمل:</p>
+                                    <p class="text-gray-600">السبت - الخميس: 10ص - 9م</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="https://wa.me/201220207720?text=حجز%20موعد%20في%20فرع%20المرج" 
+                           class="block text-center bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-4 rounded-2xl font-bold text-lg transition-all hover:scale-105 shadow-lg">
+                            <i class="fab fa-whatsapp ml-2"></i>
+                            احجز موعد في المرج
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 5. TESTIMONIALS SECTION - آراء المرضى ===== -->
+        <section id="testimonials" class="py-24 bg-gradient-to-b from-gray-50 to-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-cyan-600 font-bold text-sm tracking-wider uppercase">آراء المرضى</span>
+                    <h2 class="text-4xl lg:text-5xl font-black mt-4 mb-6">
+                        ماذا قالوا عن <span class="gradient-text">Easy Smile</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- رأي 1 -->
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-16 h-16 rounded-full object-cover border-4 border-cyan-200">
+                            <div>
+                                <h4 class="font-bold text-lg">سارة عبدالله</h4>
+                                <p class="text-sm text-cyan-600">فرع مدينة نصر</p>
+                                <div class="flex text-yellow-400 mt-1">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            "عملت ابتسامة هوليود في Easy Smile والنتيجة رائعة! دكتور محمد عطية فنان حقيقي. العيادة نظيفة والفريق راقي جداً. أنصح الجميع بتجربتهم."
+                        </p>
+                    </div>
+
+                    <!-- رأي 2 -->
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-16 h-16 rounded-full object-cover border-4 border-cyan-200">
+                            <div>
+                                <h4 class="font-bold text-lg">أحمد محمود</h4>
+                                <p class="text-sm text-cyan-600">فرع المرج</p>
+                                <div class="flex text-yellow-400 mt-1">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            "زرعت ٣ أسنان في فرع المرج بدون ألم. دكتور محمد متعاون جداً وشرح لي كل خطوة. السعر مناسب والنتيجة ممتازة. شكراً Easy Smile."
+                        </p>
+                    </div>
+
+                    <!-- رأي 3 -->
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-16 h-16 rounded-full object-cover border-4 border-cyan-200">
+                            <div>
+                                <h4 class="font-bold text-lg">هند رضا</h4>
+                                <p class="text-sm text-cyan-600">فرع مدينة نصر</p>
+                                <div class="flex text-yellow-400 mt-1">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            "كنت خايفة من علاج العصب لكن الدكتور خلاني مرتاحة طول الجلسة. العيادة مجهزة بأحدث الأجهزة وفريق التمريض محترف. تجربة رائعة."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 6. CONTACT SECTION - تواصل معنا ===== -->
+        <section id="contact" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-cyan-600 font-bold text-sm tracking-wider uppercase">تواصل معنا</span>
+                    <h2 class="text-4xl lg:text-5xl font-black mt-4 mb-6">
+                        Easy Smile <span class="gradient-text">في انتظارك</span>
+                    </h2>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- معلومات الاتصال -->
+                    <div class="space-y-6" data-aos="fade-left">
+                        <div class="bg-gradient-to-br from-cyan-50 to-white p-8 rounded-3xl shadow-lg border border-cyan-100">
+                            <h3 class="text-2xl font-bold mb-6">معلومات الاتصال</h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-phone-alt text-xl text-cyan-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">اتصل بنا</p>
+                                        <a href="tel:+201220207720" class="font-bold text-lg hover:text-cyan-600 transition" dir="ltr">012 20207720</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-envelope text-xl text-cyan-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">البريد الإلكتروني</p>
+                                        <a href="mailto:SmilezoneDentalclinics@gmail.com" class="font-bold hover:text-cyan-600 transition">SmilezoneDentalclinics@gmail.com</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center">
+                                        <i class="fab fa-facebook-f text-xl text-cyan-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">تابعنا على فيسبوك</p>
+                                        <a href="https://www.facebook.com/SmileZoneDentalClinics" target="_blank" class="font-bold hover:text-cyan-600 transition">Easy Smile Clinic</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- خريطة جوجل -->
+                        <div class="rounded-3xl overflow-hidden shadow-xl h-80 border-4 border-cyan-100">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.589047308559!2d31.338937!3d30.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583e5b8c9b8b8b%3A0x8b8b8b8b8b8b8b8b!2sCity%20Stars%20Mall!5e0!3m2!1sen!2seg!4v1234567890!5m2!1sen!2seg" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- نموذج الاتصال -->
+                    <div class="bg-white p-8 rounded-3xl shadow-2xl border border-gray-100" data-aos="fade-right">
+                        <h3 class="text-2xl font-bold mb-6">أرسل رسالة</h3>
+                        
+                        <form class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الاسم الكامل</label>
+                                <input type="text" placeholder="أدخل اسمك" class="form-input w-full px-5 py-4 rounded-2xl">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رقم الجوال</label>
+                                <input type="tel" placeholder="012 20207720" dir="ltr" class="form-input w-full px-5 py-4 rounded-2xl">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                                <input type="email" placeholder="example@domain.com" class="form-input w-full px-5 py-4 rounded-2xl">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اختر الفرع</label>
+                                <select class="form-input w-full px-5 py-4 rounded-2xl">
+                                    <option>مدينة نصر</option>
+                                    <option>المرج</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الرسالة</label>
+                                <textarea rows="4" placeholder="اكتب رسالتك هنا..." class="form-input w-full px-5 py-4 rounded-2xl"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white font-bold py-5 px-8 rounded-2xl text-lg shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                                إرسال الرسالة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-tooth text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">
+                            <span class="text-cyan-400">Easy</span>
+                            <span class="text-white">Smile</span>
+                        </h3>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        عيادة الدكتور محمد عطية لطب وتجميل الأسنان. نقدم أحدث التقنيات العالمية في فروعنا بمدينة نصر والمرج.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-cyan-400 transition">الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-cyan-400 transition">عن الدكتور</a></li>
+                        <li><a href="#services" class="hover:text-cyan-400 transition">الخدمات</a></li>
+                        <li><a href="#branches" class="hover:text-cyan-400 transition">الفروع</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">الفروع</h4>
+                    <ul class="space-y-2">
+                        <li class="text-sm">مدينة نصر: مول مدينة نصر</li>
+                        <li class="text-sm">المرج: فوق بيم</li>
+                        <li class="text-sm mt-4">الهاتف: 012 20207720</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">تابعنا</h4>
+                    <div class="flex gap-3">
+                        <a href="https://www.facebook.com/SmileZoneDentalClinics" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyan-600 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/201220207720" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-500 hover:text-white transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyan-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-sm text-gray-400">
+                    © 2025 Easy Smile - جميع الحقوق محفوظة. تصميم وتطوير <span class="text-cyan-400 font-bold">Momen Aboud</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر الواتساب العائم -->
+    <a href="https://wa.me/201220207720?text=حجز%20موعد%20في%20Easy%20Smile" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-in-out'
+        });
+    </script>
+</body>
+</html>

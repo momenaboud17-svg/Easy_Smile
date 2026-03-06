@@ -1,0 +1,1112 @@
+/* ========================================
+   Easy Smile Dental Clinic - Dark Mode
+   Created by Momen Aboud
+   Version: 3.0.0
+   ======================================== */
+
+/* ----------------------------------------
+   Table of Contents:
+   1. Dark Mode Variables
+   2. Base Styles
+   3. Typography
+   4. Components
+   5. Forms
+   6. Cards
+   7. Navigation
+   8. Footer
+   9. Animations
+   10. Utilities
+   ---------------------------------------- */
+
+/* ----------------------------------------
+   1. Dark Mode Variables
+   ---------------------------------------- */
+   body.dark-mode {
+    --primary-50: #0c4a6e;
+    --primary-100: #075985;
+    --primary-200: #0369a1;
+    --primary-300: #0284c7;
+    --primary-400: #0ea5e9;
+    --primary-500: #38bdf8;
+    --primary-600: #7dd3fc;
+    --primary-700: #bae6fd;
+    --primary-800: #e0f2fe;
+    --primary-900: #f0f9ff;
+    
+    --gray-50: #111827;
+    --gray-100: #1f2937;
+    --gray-200: #374151;
+    --gray-300: #4b5563;
+    --gray-400: #6b7280;
+    --gray-500: #9ca3af;
+    --gray-600: #d1d5db;
+    --gray-700: #e5e7eb;
+    --gray-800: #f3f4f6;
+    --gray-900: #f9fafb;
+    
+    --success: #059669;
+    --success-light: #065f46;
+    --warning: #d97706;
+    --warning-light: #92400e;
+    --error: #dc2626;
+    --error-light: #991b1b;
+    --info: #2563eb;
+    --info-light: #1e3a8a;
+    
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+/* ----------------------------------------
+   2. Base Styles
+   ---------------------------------------- */
+body.dark-mode {
+    background-color: #0a0f1a;
+    color: var(--gray-800);
+}
+
+body.dark-mode .bg-white {
+    background-color: #1a1f2e !important;
+}
+
+body.dark-mode .bg-gray-50 {
+    background-color: #1e2434 !important;
+}
+
+body.dark-mode .bg-gray-100 {
+    background-color: #252b3d !important;
+}
+
+body.dark-mode .border-gray-200 {
+    border-color: #2d3448 !important;
+}
+
+body.dark-mode .border-gray-100 {
+    border-color: #252b3d !important;
+}
+
+/* ----------------------------------------
+   3. Typography
+   ---------------------------------------- */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: var(--gray-900);
+}
+
+body.dark-mode p {
+    color: var(--gray-700);
+}
+
+body.dark-mode .text-gray-800 {
+    color: var(--gray-800) !important;
+}
+
+body.dark-mode .text-gray-700 {
+    color: var(--gray-700) !important;
+}
+
+body.dark-mode .text-gray-600 {
+    color: var(--gray-600) !important;
+}
+
+body.dark-mode .text-gray-500 {
+    color: var(--gray-500) !important;
+}
+
+/* ----------------------------------------
+   4. Components
+   ---------------------------------------- */
+
+/* Loading Screen */
+body.dark-mode .loading-screen {
+    background: #0a0f1a;
+}
+
+body.dark-mode .loading-spinner {
+    border-color: var(--primary-800);
+    border-top-color: var(--primary-400);
+    border-right-color: var(--primary-500);
+    border-bottom-color: var(--primary-600);
+    border-left-color: var(--primary-700);
+}
+
+/* Top Bar */
+body.dark-mode .top-bar {
+    background: linear-gradient(135deg, #1a1f2e, #252b3d);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+body.dark-mode .top-bar__social a {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .top-bar__social a:hover {
+    background: var(--primary-600);
+    color: white;
+}
+
+/* Header */
+body.dark-mode .header {
+    background: rgba(10, 15, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+body.dark-mode .header--scrolled {
+    background: rgba(10, 15, 26, 0.98);
+}
+
+body.dark-mode .logo__title-smile {
+    color: var(--gray-900);
+}
+
+body.dark-mode .logo__subtitle {
+    color: var(--gray-500);
+}
+
+/* Navigation */
+body.dark-mode .nav__link {
+    color: var(--gray-600);
+}
+
+body.dark-mode .nav__link:hover,
+body.dark-mode .nav__link--active {
+    color: var(--primary-400);
+}
+
+body.dark-mode .nav__link::after {
+    background: linear-gradient(90deg, var(--primary-400), var(--primary-500));
+}
+
+/* Mobile Menu */
+body.dark-mode .mobile-menu {
+    background: #1a1f2e;
+    border-top: 1px solid var(--gray-200);
+}
+
+body.dark-mode .mobile-menu__link {
+    color: var(--gray-600);
+}
+
+body.dark-mode .mobile-menu__link:hover,
+body.dark-mode .mobile-menu__link--active {
+    background: var(--primary-900);
+    color: var(--primary-400);
+}
+
+body.dark-mode .mobile-menu__contact {
+    border-top-color: var(--gray-200);
+}
+
+body.dark-mode .mobile-menu__social-link {
+    background: var(--gray-100);
+    color: var(--gray-500);
+}
+
+body.dark-mode .mobile-menu__social-link:hover {
+    background: var(--primary-600);
+    color: white;
+}
+
+/* Dark Mode Toggle */
+body.dark-mode .dark-mode-toggle {
+    background: var(--gray-100);
+    color: var(--gray-500);
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+    background: var(--gray-200);
+    color: var(--primary-400);
+}
+
+/* WhatsApp Button */
+body.dark-mode .whatsapp-btn {
+    background: linear-gradient(135deg, #075e54, #128C7E);
+}
+
+/* Hero Section */
+body.dark-mode .hero {
+    background: linear-gradient(135deg, #0a0f1a, #1a1f2e, #0a0f1a);
+}
+
+body.dark-mode .hero__badge {
+    background: rgba(26, 31, 46, 0.9);
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .hero__badge-text {
+    color: var(--primary-400);
+}
+
+body.dark-mode .hero__badge-subtext {
+    color: var(--gray-500);
+}
+
+body.dark-mode .hero__title-doctor {
+    color: var(--gray-900);
+}
+
+body.dark-mode .hero__title-specialty {
+    color: var(--gray-700);
+}
+
+body.dark-mode .hero__description {
+    color: var(--gray-600);
+}
+
+body.dark-mode .hero__stat {
+    background: rgba(26, 31, 46, 0.8);
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .hero__stat-number {
+    color: var(--primary-400);
+}
+
+body.dark-mode .hero__stat-label {
+    color: var(--gray-500);
+}
+
+body.dark-mode .hero__branch-tag {
+    background: var(--primary-900);
+    color: var(--primary-400);
+    border-color: var(--primary-800);
+}
+
+body.dark-mode .hero__image-main img {
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .hero__badge-card {
+    background: rgba(26, 31, 46, 0.95);
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .hero__badge-icon {
+    background: var(--primary-900);
+}
+
+body.dark-mode .hero__badge-icon i {
+    color: var(--primary-400);
+}
+
+body.dark-mode .hero__badge-title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .hero__badge-subtitle {
+    color: var(--gray-500);
+}
+
+body.dark-mode .hero__quote {
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+}
+
+/* Buttons */
+body.dark-mode .btn--outline {
+    border-color: var(--primary-400);
+    color: var(--primary-400);
+}
+
+body.dark-mode .btn--outline:hover {
+    background: var(--primary-900);
+    color: var(--primary-300);
+}
+
+body.dark-mode .btn--primary {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+}
+
+body.dark-mode .btn--primary:hover {
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-400));
+}
+
+/* Section Headers */
+body.dark-mode .section-header__subtitle {
+    color: var(--primary-400);
+}
+
+body.dark-mode .section-header__title {
+    color: var(--gray-900);
+}
+
+body.dark-mode .section-header__description {
+    color: var(--gray-600);
+}
+
+/* About Section */
+body.dark-mode .about {
+    background: #0a0f1a;
+}
+
+body.dark-mode .about__card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .about__card-title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .about__list-item {
+    color: var(--gray-600);
+}
+
+body.dark-mode .about__list-item i {
+    color: var(--primary-400);
+}
+
+body.dark-mode .about__quote {
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+}
+
+/* Services Section */
+body.dark-mode .services {
+    background: linear-gradient(135deg, #0a0f1a, #1a1f2e);
+}
+
+body.dark-mode .service-card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .service-card__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .service-card__description {
+    color: var(--gray-600);
+}
+
+body.dark-mode .service-card__feature {
+    color: var(--gray-600);
+}
+
+body.dark-mode .service-card__icon {
+    background: var(--primary-900);
+}
+
+body.dark-mode .service-card__icon i {
+    color: var(--primary-400);
+}
+
+body.dark-mode .service-card:hover .service-card__icon {
+    background: var(--primary-600);
+}
+
+body.dark-mode .service-card:hover .service-card__icon i {
+    color: white;
+}
+
+/* Before & After Section */
+body.dark-mode .before-after {
+    background: #0a0f1a;
+}
+
+body.dark-mode .comparison-card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .comparison-card__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .comparison-card__patient {
+    color: var(--gray-600);
+}
+
+/* Branches Section */
+body.dark-mode .branches {
+    background: linear-gradient(135deg, #0a0f1a, #1a1f2e);
+}
+
+body.dark-mode .branch-card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .branch-card__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .branch-card__detail-label {
+    color: var(--gray-700);
+}
+
+body.dark-mode .branch-card__detail-text {
+    color: var(--gray-600);
+}
+
+/* Testimonials Section */
+body.dark-mode .testimonials {
+    background: #0a0f1a;
+}
+
+body.dark-mode .testimonial-card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .testimonial-card__name {
+    color: var(--gray-800);
+}
+
+body.dark-mode .testimonial-card__text {
+    color: var(--gray-600);
+}
+
+body.dark-mode .testimonial-card__date {
+    color: var(--gray-500);
+}
+
+/* Contact Section */
+body.dark-mode .contact {
+    background: linear-gradient(135deg, #0a0f1a, #1a1f2e);
+}
+
+body.dark-mode .contact__card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .contact__card-title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .contact__detail-label {
+    color: var(--gray-700);
+}
+
+body.dark-mode .contact__detail-value {
+    color: var(--gray-600);
+}
+
+body.dark-mode .contact__detail-value:hover {
+    color: var(--primary-400);
+}
+
+body.dark-mode .contact__detail-icon {
+    background: var(--primary-900);
+}
+
+body.dark-mode .contact__detail-icon i {
+    color: var(--primary-400);
+}
+
+body.dark-mode .contact__map {
+    border-color: var(--gray-200);
+}
+
+/* Contact Form */
+body.dark-mode .contact__form-container {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .contact__form-title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .form__label {
+    color: var(--gray-700);
+}
+
+body.dark-mode .form__input,
+body.dark-mode .form__select,
+body.dark-mode .form__textarea {
+    background: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-800);
+}
+
+body.dark-mode .form__input:focus,
+body.dark-mode .form__select:focus,
+body.dark-mode .form__textarea:focus {
+    border-color: var(--primary-400);
+    box-shadow: 0 0 0 4px var(--primary-900);
+    background: #1a1f2e;
+}
+
+body.dark-mode .form__input:hover,
+body.dark-mode .form__select:hover,
+body.dark-mode .form__textarea:hover {
+    border-color: var(--primary-500);
+}
+
+body.dark-mode .form__button {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+}
+
+/* Footer */
+body.dark-mode .footer {
+    background: #05080f;
+}
+
+body.dark-mode .footer::before {
+    background: linear-gradient(90deg, var(--primary-600), var(--primary-500), var(--primary-600));
+}
+
+body.dark-mode .footer__logo-easy {
+    color: var(--primary-400);
+}
+
+body.dark-mode .footer__logo-smile {
+    color: var(--gray-900);
+}
+
+body.dark-mode .footer__description {
+    color: var(--gray-600);
+}
+
+body.dark-mode .footer__social-link {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+    color: var(--gray-500);
+}
+
+body.dark-mode .footer__social-link:hover {
+    background: var(--primary-600);
+    color: white;
+    border-color: var(--primary-500);
+}
+
+body.dark-mode .footer__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .footer__link {
+    color: var(--gray-600);
+}
+
+body.dark-mode .footer__link:hover {
+    color: var(--primary-400);
+}
+
+body.dark-mode .footer__bottom {
+    border-top-color: var(--gray-200);
+}
+
+body.dark-mode .footer__copyright {
+    color: var(--gray-500);
+}
+
+body.dark-mode .footer__copyright a {
+    color: var(--primary-400);
+}
+
+body.dark-mode .footer__legal-link {
+    color: var(--gray-500);
+}
+
+body.dark-mode .footer__legal-link:hover {
+    color: var(--primary-400);
+}
+
+body.dark-mode .footer__creator {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+    color: var(--primary-400);
+}
+
+/* Floating Elements */
+body.dark-mode .scroll-top {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .whatsapp-float__button {
+    background: linear-gradient(135deg, #075e54, #128C7E);
+}
+
+body.dark-mode .whatsapp-float__tooltip {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+    color: var(--gray-800);
+}
+
+/* ----------------------------------------
+   5. Forms
+   ---------------------------------------- */
+body.dark-mode .form-enhanced__label {
+    color: var(--gray-700);
+}
+
+body.dark-mode .form-enhanced__input,
+body.dark-mode .form-enhanced__select,
+body.dark-mode .form-enhanced__textarea {
+    background: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-800);
+}
+
+body.dark-mode .form-enhanced__input:focus,
+body.dark-mode .form-enhanced__select:focus,
+body.dark-mode .form-enhanced__textarea:focus {
+    border-color: var(--primary-400);
+    box-shadow: 0 0 0 4px var(--primary-900);
+    background: #1a1f2e;
+}
+
+body.dark-mode .form-enhanced__checkmark {
+    background: var(--gray-100);
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .form-enhanced__checkbox input:checked ~ .form-enhanced__checkmark {
+    background: var(--primary-600);
+    border-color: var(--primary-600);
+}
+
+body.dark-mode .form-enhanced__slider {
+    background-color: var(--gray-200);
+}
+
+body.dark-mode .form-enhanced__range {
+    background: var(--gray-200);
+}
+
+body.dark-mode .form-enhanced__range::-webkit-slider-thumb {
+    background: var(--primary-600);
+    border-color: var(--gray-200);
+}
+
+/* ----------------------------------------
+   6. Cards
+   ---------------------------------------- */
+body.dark-mode .card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .card__header,
+body.dark-mode .card__footer {
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .card__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .card__subtitle {
+    color: var(--gray-600);
+}
+
+body.dark-mode .card__text {
+    color: var(--gray-600);
+}
+
+/* Price Cards */
+body.dark-mode .price-card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .price-card--popular {
+    border-color: var(--primary-500);
+}
+
+body.dark-mode .price-card__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .price-card__amount {
+    color: var(--primary-400);
+}
+
+body.dark-mode .price-card__feature {
+    color: var(--gray-600);
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .price-card__feature i {
+    color: var(--success);
+}
+
+body.dark-mode .price-card__feature--disabled {
+    color: var(--gray-500);
+}
+
+/* Team Cards */
+body.dark-mode .team-card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .team-card__name {
+    color: var(--gray-800);
+}
+
+body.dark-mode .team-card__position {
+    color: var(--primary-400);
+}
+
+body.dark-mode .team-card__bio {
+    color: var(--gray-600);
+}
+
+/* Blog Cards */
+body.dark-mode .blog-card {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .blog-card__meta {
+    color: var(--gray-600);
+}
+
+body.dark-mode .blog-card__meta i {
+    color: var(--primary-400);
+}
+
+body.dark-mode .blog-card__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .blog-card__excerpt {
+    color: var(--gray-600);
+}
+
+/* ----------------------------------------
+   7. Navigation
+   ---------------------------------------- */
+body.dark-mode .breadcrumb__item {
+    color: var(--gray-600);
+}
+
+body.dark-mode .breadcrumb__link {
+    color: var(--gray-600);
+}
+
+body.dark-mode .breadcrumb__link:hover {
+    color: var(--primary-400);
+}
+
+body.dark-mode .breadcrumb__item--active {
+    color: var(--primary-400);
+}
+
+body.dark-mode .pagination__link {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+    color: var(--gray-600);
+}
+
+body.dark-mode .pagination__link:hover {
+    background: var(--primary-900);
+    border-color: var(--primary-800);
+    color: var(--primary-400);
+}
+
+body.dark-mode .pagination__link--active {
+    background: var(--primary-600);
+    border-color: var(--primary-600);
+    color: white;
+}
+
+body.dark-mode .tabs__header {
+    border-bottom-color: var(--gray-200);
+}
+
+body.dark-mode .tabs__btn {
+    color: var(--gray-600);
+}
+
+body.dark-mode .tabs__btn:hover {
+    color: var(--primary-400);
+}
+
+body.dark-mode .tabs__btn--active {
+    color: var(--primary-400);
+}
+
+body.dark-mode .tabs__btn::after {
+    background: var(--primary-400);
+}
+
+body.dark-mode .tabs--pills .tabs__btn--active {
+    background: var(--primary-600);
+    color: white;
+}
+
+/* ----------------------------------------
+images
+
+body.dark-mode .footer__link i {
+    color: var(--primary-500);
+}
+
+/* ----------------------------------------
+   9. Animations
+   ---------------------------------------- */
+body.dark-mode .animate-pulse-glow {
+    animation: pulseGlowDark 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlowDark {
+    0%, 100% {
+        box-shadow: 0 0 0 0 var(--primary-700);
+    }
+    50% {
+        box-shadow: 0 0 20px 10px var(--primary-600);
+    }
+}
+
+/* ----------------------------------------
+   10. Utilities
+   ---------------------------------------- */
+body.dark-mode .bg-gradient {
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+}
+
+body.dark-mode .text-gradient {
+    background: linear-gradient(135deg, var(--primary-400), var(--primary-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.dark-mode .shadow-hover:hover {
+    box-shadow: var(--shadow-2xl);
+}
+
+/* Scrollbar في الوضع المظلم */
+body.dark-mode ::-webkit-scrollbar-track {
+    background: #1a1f2e;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+    border-color: #1a1f2e;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+}
+
+/* Selection في الوضع المظلم */
+body.dark-mode ::selection {
+    background: var(--primary-600);
+    color: white;
+}
+
+/* Toast Notifications في الوضع المظلم */
+body.dark-mode .toast {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .toast__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .toast__message {
+    color: var(--gray-600);
+}
+
+/* Modal في الوضع المظلم */
+body.dark-mode .modal__container {
+    background: #1a1f2e;
+}
+
+body.dark-mode .modal__header,
+body.dark-mode .modal__footer {
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .modal__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .modal__close {
+    color: var(--gray-500);
+}
+
+body.dark-mode .modal__close:hover {
+    color: var(--gray-600);
+}
+
+/* Alert في الوضع المظلم */
+body.dark-mode .alert--success {
+    background: #065f46;
+    border-color: #059669;
+    color: #d1fae5;
+}
+
+body.dark-mode .alert--warning {
+    background: #92400e;
+    border-color: #d97706;
+    color: #fef3c7;
+}
+
+body.dark-mode .alert--danger {
+    background: #991b1b;
+    border-color: #dc2626;
+    color: #fee2e2;
+}
+
+body.dark-mode .alert--info {
+    background: #1e3a8a;
+    border-color: #2563eb;
+    color: #dbeafe;
+}
+
+/* Badge في الوضع المظلم */
+body.dark-mode .badge--primary {
+    background: var(--primary-900);
+    color: var(--primary-300);
+}
+
+body.dark-mode .badge--secondary {
+    background: var(--gray-200);
+    color: var(--gray-600);
+}
+
+body.dark-mode .badge--success {
+    background: #065f46;
+    color: #a7f3d0;
+}
+
+body.dark-mode .badge--warning {
+    background: #92400e;
+    color: #fde68a;
+}
+
+body.dark-mode .badge--danger {
+    background: #991b1b;
+    color: #fecaca;
+}
+
+/* Accordion في الوضع المظلم */
+body.dark-mode .accordion {
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .accordion__item {
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .accordion__header {
+    background: #1a1f2e;
+}
+
+body.dark-mode .accordion__header:hover {
+    background: #252b3d;
+}
+
+body.dark-mode .accordion__title {
+    color: var(--gray-700);
+}
+
+body.dark-mode .accordion__content {
+    background: #1a1f2e;
+}
+
+/* Timeline في الوضع المظلم */
+body.dark-mode .timeline::before {
+    background: var(--gray-200);
+}
+
+body.dark-mode .timeline__dot {
+    border-color: #1a1f2e;
+}
+
+body.dark-mode .timeline__content {
+    background: #1a1f2e;
+    border-color: var(--gray-200);
+}
+
+body.dark-mode .timeline__date {
+    color: var(--primary-400);
+}
+
+body.dark-mode .timeline__title {
+    color: var(--gray-800);
+}
+
+body.dark-mode .timeline__text {
+    color: var(--gray-600);
+}
+
+/* Table في الوضع المظلم */
+body.dark-mode .table {
+    background: #1a1f2e;
+}
+
+body.dark-mode .table thead tr {
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-600));
+}
+
+body.dark-mode .table th {
+    color: white;
+}
+
+body.dark-mode .table td {
+    border-color: var(--gray-200);
+    color: var(--gray-600);
+}
+
+body.dark-mode .table tbody tr:hover {
+    background: #252b3d;
+}
+
+body.dark-mode .table--striped tbody tr:nth-child(odd) {
+    background: #252b3d;
+}
+
+/* Divider في الوضع المظلم */
+body.dark-mode .divider {
+    border-top-color: var(--gray-200);
+}
+
+body.dark-mode .divider--gradient {
+    background: linear-gradient(90deg, transparent, var(--primary-600), transparent);
+}
+
+body.dark-mode .divider--with-text {
+    color: var(--gray-500);
+}
+
+body.dark-mode .divider--with-text::before,
+body.dark-mode .divider--with-text::after {
+    border-top-color: var(--gray-200);
+}
+
+body.dark-mode .divider--icon i {
+    background: #1a1f2e;
+    color: var(--primary-400);
+}
+
+/* Skeleton Loading في الوضع المظلم */
+body.dark-mode .skeleton {
+    background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-300) 50%, var(--gray-200) 75%);
+}
+
+/* Progress Bar في الوضع المظلم */
+body.dark-mode .progress {
+    background: var(--gray-200);
+}
+
+body.dark-mode .progress__bar {
+    background: linear-gradient(90deg, var(--primary-600), var(--primary-500));
+}
+
+body.dark-mode .progress-circle__bg {
+    stroke: var(--gray-200);
+}
+
+body.dark-mode .progress-circle__fill {
+    stroke: var(--primary-500);
+}
+
+body.dark-mode .progress-circle__text {
+    color: var(--primary-400);
+}
